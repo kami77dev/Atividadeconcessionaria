@@ -1,0 +1,43 @@
+@model Concessionaria.Application.DTOs.CreateVehicleViewModel
+@{
+    ViewData["Title"] = "Editar Veículo";
+    var brands = ViewBag.Brands as IEnumerable<Concessionaria.Domain.Entities.Brand> ??
+    Enumerable.Empty<Concessionaria.Domain.Entities.Brand>();
+}
+
+<h1>Editar Veículo</h1>
+
+<form asp-action="Edit" method="post">
+    <div class="form-group">
+        <label asp-for="Model"></label>
+        <input asp-for="Model" class="form-control" />
+        <span asp-validation-for="Model" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Year"></label>
+        <input asp-for="Year" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="BrandId">Marca</label>
+        <select asp-for="BrandId" class="form-control" asp-items="new SelectList(brands, " Id", "Name" )">
+            <option value="">-- selecione --</option>
+        </select>
+        <span asp-validation-for="BrandId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
